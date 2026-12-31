@@ -1,10 +1,6 @@
 package com.finbank.controller;
 
-import com.finbank.ServiceImp.AccountServiceImpl;
-import com.finbank.dto.AccountRequest;
-import com.finbank.dto.AccountResponse;
-import com.finbank.dto.BalanceResponse;
-import com.finbank.dto.MoneyRequest;
+import com.finbank.dto.*;
 import com.finbank.service.AccountService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -68,6 +64,14 @@ public class AccountController {
     public ResponseEntity<BalanceResponse> getBalance(@PathVariable Long id) {
 
         return ResponseEntity.ok(accountService.getBalance(id));
+    }
+
+    /// Ledger history Method
+
+    @GetMapping("/{id}/ledger")
+    public ResponseEntity<List<LedgerResponse>> getLedgerHistory(@PathVariable Long id) {
+
+        return ResponseEntity.ok(accountService.getLedgerHistory(id));
     }
 
 

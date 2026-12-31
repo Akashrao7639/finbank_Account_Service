@@ -1,15 +1,12 @@
 package com.finbank.service;
 
-import com.finbank.dto.AccountRequest;
-import com.finbank.dto.AccountResponse;
-import com.finbank.dto.BalanceResponse;
-import com.finbank.dto.MoneyRequest;
+import com.finbank.dto.*;
 
 import java.util.List;
 
 public interface AccountService {
 
-    // Account Methods
+    /// Account Methods
 
     AccountResponse createAccount(AccountRequest accountRequest);
 
@@ -18,7 +15,7 @@ public interface AccountService {
     List<AccountResponse> getAccountByCustomerId(Long customerId);
 
 
-   // Transaction Methods
+   /// Transaction Methods
 
     public BalanceResponse deposit(Long accountId, MoneyRequest request);
 
@@ -26,6 +23,8 @@ public interface AccountService {
 
     public BalanceResponse getBalance(Long accountId);
 
+  /// LedgerHistory Method
 
+    List<LedgerResponse> getLedgerHistory(Long accountId);
 
 }

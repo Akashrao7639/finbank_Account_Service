@@ -18,7 +18,7 @@ public class CustomerClient {
 
     public CustomerResponse getCustomerById(Long customerId)  {
 
-          String url="http://localhost:8081/api/customer/"+customerId;
+          String url="http://localhost:8081/api/customers/"+customerId;
 
            try{
 
